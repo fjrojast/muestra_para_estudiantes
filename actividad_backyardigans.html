@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>El Turno de los Amigos</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      --glass-bg: rgba(255, 255, 255, 0.4);
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --text-color: #333;
+      --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none; /* Prevenir selección en móviles */
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Ambient Background blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      z-index: -1;
+      opacity: 0.6;
+      animation: floatBg 10s infinite alternate ease-in-out;
+    }
+    .blob-1 { top: -10%; left: -10%; width: 300px; height: 300px; background: #ff9a9e; }
+    .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: #a18cd1; animation-delay: -5s; }
+
+    @keyframes floatBg {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(30px) scale(1.1); }
+    }
+
+    /* Header */
+    header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      padding: 15px 30px;
+      border-radius: 20px;
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* Characters Container */
+    .characters-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 600px;
+      padding: 10px;
+    }
+
+    /* Character Card */
+    .character-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 25px;
+      width: 100px;
+      height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .character-card .emoji {
+      font-size: 3rem;
+      filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.1));
+      transition: transform 0.3s;
+    }
+
+    .character-card .name {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #333;
+      background: rgba(255,255,255,0.6);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    /* States */
+    .character-card.idle {
+      animation: float 4s ease-in-out infinite;
+    }
+    .character-card.idle:nth-child(even) { animation-delay: -2s; }
+
+    .character-card.active-turn {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: #ffd700;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), inset 0 0 10px rgba(255,255,255,1);
+      transform: scale(1.1);
+      z-index: 10;
+      animation: pulse 1.5s infinite;
+    }
+
+    .character-card.speaking {
+      animation: bounce 0.5s ease;
+      background: rgba(144, 238, 144, 0.6);
+      border-color: #32cd32;
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      position: absolute;
+      top: -45px;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #2c3e50;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1 5);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: #fff transparent transparent transparent;
+    }
+
+    .character-card.active-turn .speech-bubble {
+      opacity: 1;
+      transform: translateY(0);
+      animation: floatBubble 2s infinite alternate ease-in-out;
+    }
+
+    /* Modal for feedback / waiting */
+    #feedback-modal {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+    }
+
+    #feedback-modal.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      max-width: 320px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      transform: scale(0.8);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #feedback-modal.show .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-icon { font-size: 4rem; margin-bottom: 15px; }
+    .modal-title { font-size: 1.5rem; color: #e74c3c; margin-bottom: 10px; }
+    .modal-text { font-size: 1.1rem; color: #555; margin-bottom: 20px; line-height: 1.4; }
+    .modal-btn {
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(33, 147, 176, 0.4);
+    }
+    .modal-btn:active { transform: scale(0.95); }
+
+    /* Keyframes */
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes pulse { 0% { transform: scale(1.05); } 50% { transform: scale(1.15); box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); } 100% { transform: scale(1.05); } }
+    @keyframes bounce { 0%, 100% { transform: scale(1.1); } 50% { transform: scale(0.9); } }
+    @keyframes floatBubble { from { transform: translateY(0px); } to { transform: translateY(-5px); } }
+
+    /* Particles container */
+    #particles {
+      position: fixed; top:0; left:0; width:100%; height:100%; pointer-events: none; z-index: 50;
+    }
+    .particle {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: particleUp 1s ease-out forwards;
+    }
+    @keyframes particleUp {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), -100px) scale(0) rotate(var(--rot)); opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <header>
+    <h1>El Turno de los Amigos</h1>
+    <p>Toca a quien le toca hablar. ¡Recuerda saber escuchar!</p>
+  </header>
+
+  <div class="characters-container" id="container">
+    <!-- Generado por JS -->
+  </div>
+
+  <!-- Modal -->
+  <div id="feedback-modal">
+    <div class="modal-content">
+      <div class="modal-icon" id="modal-icon">🛑</div>
+      <h2 class="modal-title">¡Espera un poquito!</h2>
+      <p class="modal-text" id="modal-text">Aún no es el turno de este amigo. Estamos escuchando a alguien más.</p>
+      <button class="modal-btn" onclick="closeModal()">¡Entendido!</button>
+    </div>
+  </div>
+
+  <div id="particles"></div>
+
+  <script>
+    const characters = [
+      { id: 1, name: "Pablo",   emoji: "🐧", color: "#add8e6" },
+      { id: 2, name: "Tyrone",  emoji: "🫎", color: "#ffdcb0" }, // Alce
+      { id: 3, name: "Uniqua",  emoji: "🐞", color: "#ffb6c1" }, // Catarina rosada
+      { id: 4, name: "Tasha",   emoji: "🦛", color: "#fffacd" }, // Hipopótamo amarillo
+      { id: 5, name: "Austin",  emoji: "🦘", color: "#d8bfd8" }  // Canguro morado
+    ];
+
+    let currentTurnIndex = 0;
+    let isSpeaking = false;
+    const container = document.getElementById('container');
+    const modal = document.getElementById('feedback-modal');
+    const modalText = document.getElementById('modal-text');
+    const modalIcon = document.getElementById('modal-icon');
+    const particlesContainer = document.getElementById('particles');
+
+    // Shuffle characters para el turno inicial
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+    
+    let turnSequence = [...characters];
+    shuffleArray(turnSequence);
+
+    // Render cards
+    function render() {
+      container.innerHTML = '';
+      characters.forEach(char => {
+        const isCurrentTurn = (turnSequence[currentTurnIndex].id === char.id);
+        
+        const card = document.createElement('div');
+        card.className = `character-card idle ${isCurrentTurn ? 'active-turn' : ''}`;
+        card.style.backgroundColor = `${char.color}44`; 
+        
+        card.innerHTML = `
+          <div class="speech-bubble">¡Me toca hablar!</div>
+          <div class="emoji">${char.emoji}</div>
+          <div class="name">${char.name}</div>
+        `;
+        
+        // Interaction logic
+        card.onclick = (e) => handleTap(char, card, e);
+        container.appendChild(card);
+      });
+    }
+
+    function handleTap(char, cardElement, event) {
+      if (isSpeaking) return; // Si alguien ya está hablando o transicionando, ignorar clicks
+
+      const activeChar = turnSequence[currentTurnIndex];
+
+      if (char.id === activeChar.id) {
+        // Acierto
+        isSpeaking = true;
+        cardElement.classList.remove('active-turn');
+        cardElement.classList.add('speaking');
+        cardElement.querySelector('.speech-bubble').innerText = "¡Blablabla! 😊";
+        
+        createParticles(event.clientX, event.clientY);
+
+        // Simulamos que el personaje habla por 2 segundos antes de pasar el turno
+        setTimeout(() => {
+          cardElement.classList.remove('speaking');
+          nextTurn();
+        }, 2000);
+
+      } else {
+        // Error de turno (Falta de inhibición)
+        showModal(char.name, activeChar.name);
+      }
+    }
+
+    function createParticles(x, y) {
+      const emojis = ['⭐', '💖', '🎵', '✨'];
+      for (let i=0; i<6; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.setProperty('--tx', (Math.random()*100 - 50) + 'px');
+        p.style.setProperty('--rot', (Math.random()*360) + 'deg');
+        particlesContainer.appendChild(p);
+        setTimeout(() => p.remove(), 1000);
+      }
+    }
+
+    function showModal(clickedName, activeName) {
+      modalIcon.innerText = "🤫";
+      modalText.innerHTML = `Paciencia.<br>Intentaste escuchar a <b>${clickedName}</b>, pero ahorita es el turno de <b>${activeName}</b>.<br>¡Vamos a esperarlo!`;
+      modal.classList.add('show');
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+    }
+
+    function nextTurn() {
+      currentTurnIndex++;
+      if(currentTurnIndex >= turnSequence.length) {
+        // Ya todos hablaron, barajamos de nuevo
+        shuffleArray(turnSequence);
+        currentTurnIndex = 0;
+        
+        // Recompensa visual final
+        alertFinal();
+      } else {
+        isSpeaking = false;
+        render();
+      }
+    }
+
+    function alertFinal() {
+      modalIcon.innerText = "🎉";
+      document.querySelector('.modal-title').innerText = "¡Súper bien!";
+      modalText.innerHTML = "Todos tuvieron su turno para hablar y todos fueron escuchados. ¡Hacen un excelente equipo!";
+      modal.classList.add('show');
+      
+      // Sobrescribir el boton para resetear
+      const btn = document.querySelector('.modal-btn');
+      const oldClick = btn.onclick;
+      btn.onclick = () => {
+        closeModal();
+        isSpeaking = false;
+        render();
+        document.querySelector('.modal-title').innerText = "¡Espera un poquito!"; // restore
+        btn.onclick = closeModal;
+      };
+    }
+
+    // Inicializar
+    render();
+
+  </script>
+</body>
+</html>
