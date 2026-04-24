@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>El Turno de los Amigos</title>
+  <title>El Turno en la Granja</title>
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+      --bg-gradient: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
       --glass-bg: rgba(255, 255, 255, 0.4);
       --glass-border: rgba(255, 255, 255, 0.6);
       --text-color: #333;
@@ -41,13 +41,43 @@
       opacity: 0.6;
       animation: floatBg 10s infinite alternate ease-in-out;
     }
-    .blob-1 { top: -10%; left: -10%; width: 300px; height: 300px; background: #ff9a9e; }
-    .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: #a18cd1; animation-delay: -5s; }
+    .blob-1 { top: -10%; left: -10%; width: 300px; height: 300px; background: #fffacd; }
+    .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: #ffeb3b; animation-delay: -5s; }
 
     @keyframes floatBg {
       0% { transform: translateY(0) scale(1); }
       100% { transform: translateY(30px) scale(1.1); }
     }
+
+    /* Overlay inicio */
+    #start-overlay {
+      position: fixed;
+      z-index: 999;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--bg-gradient);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    #start-overlay h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .start-btn {
+      padding: 20px 40px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 40px;
+      border: none;
+      background: white;
+      color: #27ae60;
+      box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .start-btn:active { transform: scale(0.95); }
 
     /* Header */
     header {
@@ -153,7 +183,7 @@
       font-size: 0.8rem;
       font-weight: bold;
       color: #2c3e50;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1 5);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
       opacity: 0;
       transform: translateY(10px);
       transition: all 0.3s ease;
@@ -218,7 +248,7 @@
     .modal-title { font-size: 1.5rem; color: #e74c3c; margin-bottom: 10px; }
     .modal-text { font-size: 1.1rem; color: #555; margin-bottom: 20px; line-height: 1.4; }
     .modal-btn {
-      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      background: linear-gradient(135deg, #27ae60, #2ecc71);
       color: white;
       border: none;
       padding: 12px 25px;
@@ -226,7 +256,7 @@
       font-size: 1.1rem;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(33, 147, 176, 0.4);
+      box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
     }
     .modal-btn:active { transform: scale(0.95); }
 
@@ -250,16 +280,31 @@
       100% { transform: translate(var(--tx), -100px) scale(0) rotate(var(--rot)); opacity: 0; }
     }
 
+    .confetti {
+      position: absolute;
+      font-size: 2rem;
+      animation: explode 2.5s ease-out forwards;
+    }
+    @keyframes explode {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.5) rotate(var(--rot)); opacity: 0; }
+    }
+
   </style>
 </head>
 <body>
+
+  <div id="start-overlay">
+    <h1>El Turno en la Granja</h1>
+    <button class="start-btn" onclick="startGame()">¡Jugar Ahora!</button>
+  </div>
 
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
 
   <header>
-    <h1>El Turno de los Amigos</h1>
-    <p>Toca a quien le toca hablar. ¡Recuerda saber escuchar!</p>
+    <h1>El Turno en la Granja</h1>
+    <p>Escucha a los animalitos y espera tu turno.</p>
   </header>
 
   <div class="characters-container" id="container">
@@ -280,11 +325,11 @@
 
   <script>
     const characters = [
-      { id: 1, name: "Pablo",   emoji: "🐧", color: "#add8e6" },
-      { id: 2, name: "Tyrone",  emoji: "🫎", color: "#ffdcb0" }, // Alce
-      { id: 3, name: "Uniqua",  emoji: "🐞", color: "#ffb6c1" }, // Catarina rosada
-      { id: 4, name: "Tasha",   emoji: "🦛", color: "#fffacd" }, // Hipopótamo amarillo
-      { id: 5, name: "Austin",  emoji: "🦘", color: "#d8bfd8" }  // Canguro morado
+      { id: 1, name: "Vaca",    emoji: "🐄", color: "#add8e6" },
+      { id: 2, name: "Cerdito", emoji: "🐖", color: "#ffb6c1" },
+      { id: 3, name: "Oveja",   emoji: "🐑", color: "#ffffff" },
+      { id: 4, name: "Gallina", emoji: "🐓", color: "#fffacd" },
+      { id: 5, name: "Caballo", emoji: "🐎", color: "#cd853f" }
     ];
 
     let currentTurnIndex = 0;
@@ -294,6 +339,57 @@
     const modalText = document.getElementById('modal-text');
     const modalIcon = document.getElementById('modal-icon');
     const particlesContainer = document.getElementById('particles');
+
+    // Audio Context Setup
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = new AudioContext();
+
+    function startGame() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      document.getElementById('start-overlay').style.display = 'none';
+      playSuccess();
+    }
+
+    function playTone(freq, type, duration, vol=0.1) {
+      if (audioCtx.state === 'suspended') return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playSuccess() {
+      playTone(523.25, 'sine', 0.1, 0.1); 
+      setTimeout(() => playTone(659.25, 'sine', 0.1, 0.1), 100); 
+      setTimeout(() => playTone(783.99, 'sine', 0.3, 0.1), 200); 
+    }
+
+    function playError() {
+      playTone(150, 'sawtooth', 0.3, 0.1); 
+      setTimeout(() => playTone(120, 'sawtooth', 0.4, 0.1), 150);
+    }
+
+    function playCelebration() {
+      const notes = [
+        {f: 523.25, d: 150},
+        {f: 587.33, d: 150},
+        {f: 659.25, d: 150},
+        {f: 698.46, d: 150},
+        {f: 783.99, d: 300},
+        {f: 783.99, d: 300},
+      ];
+      let delay = 0;
+      notes.forEach(n => {
+        setTimeout(() => playTone(n.f, 'square', 0.2, 0.1), delay);
+        delay += n.d;
+      });
+    }
 
     // Shuffle characters para el turno inicial
     function shuffleArray(array) {
@@ -314,7 +410,7 @@
         
         const card = document.createElement('div');
         card.className = `character-card idle ${isCurrentTurn ? 'active-turn' : ''}`;
-        card.style.backgroundColor = `${char.color}44`; 
+        card.style.backgroundColor = `${char.color}88`; 
         
         card.innerHTML = `
           <div class="speech-bubble">¡Me toca hablar!</div>
@@ -329,33 +425,34 @@
     }
 
     function handleTap(char, cardElement, event) {
-      if (isSpeaking) return; // Si alguien ya está hablando o transicionando, ignorar clicks
+      if (isSpeaking) return; 
 
       const activeChar = turnSequence[currentTurnIndex];
 
       if (char.id === activeChar.id) {
         // Acierto
+        playSuccess();
         isSpeaking = true;
         cardElement.classList.remove('active-turn');
         cardElement.classList.add('speaking');
-        cardElement.querySelector('.speech-bubble').innerText = "¡Blablabla! 😊";
+        cardElement.querySelector('.speech-bubble').innerText = "¡Muuu/Mee! 😊";
         
         createParticles(event.clientX, event.clientY);
 
-        // Simulamos que el personaje habla por 2 segundos antes de pasar el turno
         setTimeout(() => {
           cardElement.classList.remove('speaking');
           nextTurn();
         }, 2000);
 
       } else {
-        // Error de turno (Falta de inhibición)
+        // Error de turno 
+        playError();
         showModal(char.name, activeChar.name);
       }
     }
 
     function createParticles(x, y) {
-      const emojis = ['⭐', '💖', '🎵', '✨'];
+      const emojis = ['⭐', '💖', '🎵', '🌾'];
       for (let i=0; i<6; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
@@ -369,9 +466,25 @@
       }
     }
 
+    function createMassiveConfetti() {
+      const emojis = ['🎈', '🎉', '🎊', '✨', '👏', '🐄', '🐖', '🐑', '🐓', '🐎'];
+      for (let i=0; i<40; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti';
+        p.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+        p.style.left = '50%';
+        p.style.top = '50%';
+        p.style.setProperty('--tx', (Math.random()*800 - 400) + 'px');
+        p.style.setProperty('--ty', (Math.random()*800 - 400) + 'px');
+        p.style.setProperty('--rot', (Math.random()*1080) + 'deg');
+        particlesContainer.appendChild(p);
+        setTimeout(() => p.remove(), 2500);
+      }
+    }
+
     function showModal(clickedName, activeName) {
       modalIcon.innerText = "🤫";
-      modalText.innerHTML = `Paciencia.<br>Intentaste escuchar a <b>${clickedName}</b>, pero ahorita es el turno de <b>${activeName}</b>.<br>¡Vamos a esperarlo!`;
+      modalText.innerHTML = `Paciencia.<br>Intentaste escuchar al <b>${clickedName}</b>, pero ahorita es el turno del <b>${activeName}</b>.<br>¡Vamos a esperarlo!`;
       modal.classList.add('show');
     }
 
@@ -382,11 +495,8 @@
     function nextTurn() {
       currentTurnIndex++;
       if(currentTurnIndex >= turnSequence.length) {
-        // Ya todos hablaron, barajamos de nuevo
         shuffleArray(turnSequence);
         currentTurnIndex = 0;
-        
-        // Recompensa visual final
         alertFinal();
       } else {
         isSpeaking = false;
@@ -395,19 +505,21 @@
     }
 
     function alertFinal() {
-      modalIcon.innerText = "🎉";
+      playCelebration();
+      createMassiveConfetti();
+      modalIcon.innerText = "🏆";
       document.querySelector('.modal-title').innerText = "¡Súper bien!";
-      modalText.innerHTML = "Todos tuvieron su turno para hablar y todos fueron escuchados. ¡Hacen un excelente equipo!";
+      document.querySelector('.modal-title').style.color = "#27ae60";
+      modalText.innerHTML = "Todos los animalitos tuvieron su turno para hablar y todos fueron escuchados. ¡Eres excelente esperando tu turno!";
       modal.classList.add('show');
       
-      // Sobrescribir el boton para resetear
       const btn = document.querySelector('.modal-btn');
-      const oldClick = btn.onclick;
       btn.onclick = () => {
         closeModal();
         isSpeaking = false;
         render();
-        document.querySelector('.modal-title').innerText = "¡Espera un poquito!"; // restore
+        document.querySelector('.modal-title').innerText = "¡Espera un poquito!"; 
+        document.querySelector('.modal-title').style.color = "#e74c3c";
         btn.onclick = closeModal;
       };
     }

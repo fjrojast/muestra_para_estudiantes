@@ -1,4 +1,4 @@
-# Planeación Didáctica: El Turno de los Backyardigans
+# Planeación Didáctica: El Turno de los Animales de la Granja
 
 ## Datos Generales
 - **Fase:** 2 (Preescolar)
@@ -32,19 +32,19 @@ En el contexto de un aula unitaria rural, los espacios, los tiempos y las voces 
 
 ### Desarrollo (Interacción con el HTML y Práctica)
 1. **La dinámica de la Actividad:** El niño y la niña exploran el archivo interactivo en el celular de su familiar. 
-2. **Modelado de turnos:** En el interactivo, visualizarán personajes (con códigos visuales representativos de los Backyardigans) que se organizan para tomar la palabra. El niño tendrá que tocar solo a quien le toca hablar, practicando la inhibición del impulso y la espera paciente.
+2. **Modelado de turnos:** En el interactivo, visualizarán personajes (con códigos visuales representativos de los Animales de la Granja) que se organizan para tomar la palabra. El niño tendrá que tocar solo a quien le toca hablar, practicando la inhibición del impulso y la espera paciente.
 3. **Diálogo reflexivo:** Terminando la actividad lúdica en la pantalla, el padre o madre pregunta:
    - "Viste que Pablo no podía hablar mientras Tyrone platicaba. ¿Por qué crees que es importante esperar nuestro turno?"
    - Se invita a poner en práctica esto durante la comida familiar del día.
 
 ### Cierre (Regreso al Aula Unitaria presencial)
 1. **Asamblea de Saberes:** Al regresar al aula, se reúnen niñas y niños en círculo (de todas las edades integradas).
-2. **Puesta en Común:** Se les pregunta sobre la actividad de los Backyardigans. Usando "El bastón de la palabra" (un objeto de la comunidad, como una rama especial, un elote o una pluma), se abre el espacio para que compartan sus reflexiones.
+2. **Puesta en Común:** Se les pregunta sobre la actividad de los Animales de la Granja. Usando "El bastón de la palabra" (un objeto de la comunidad, como una rama especial, un elote o una pluma), se abre el espacio para que compartan sus reflexiones.
 3. **El acuerdo Comunal:** Solo quien tenga el bastón puede hablar, recordando la regla del interactivo. Se asienta un acuerdo grupal dibujado en papel bond: "En nuestro salón, esperamos nuestro turno para escucharnos mejor".
 
 ---
 
 ## Evaluación Formativa
 - **Observación directa (En aula):** Registro anecdótico del docente sobre qué niños logran retener su impulso de hablar cuando otro tiene el "bastón de la palabra".
-- **Retroalimentación familiar:** Respuestas de los padres por el mismo medio de WhatsApp mediante un mensaje de voz o texto respondiendo a la pregunta: *"¿Cómo notó a su hijo(a) al realizar el juego de esperar su turno en la actividad de los Backyardigans?"*
+- **Retroalimentación familiar:** Respuestas de los padres por el mismo medio de WhatsApp mediante un mensaje de voz o texto respondiendo a la pregunta: *"¿Cómo notó a su hijo(a) al realizar el juego de esperar su turno en la actividad de los Animales de la Granja?"*
 - **Autoevaluación guiada:** Preguntar directamente al niño durante la asamblea comunitaria si se le hizo difícil no hablar cuando otro lo hacía.

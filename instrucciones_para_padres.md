@@ -2,7 +2,7 @@
 
 ¡Hola, familias! 👋🏼
 
-Desde nuestra escuela, sabemos lo valioso que es colaborar juntos para que nuestras niñas y niños sigan aprendiendo desde casa y formando una gran comunidad. Hoy les compartimos una actividad especial de **Los Backyardigans** que hemos preparado para abordar un tema vital: **Saber escuchar a los demás y esperar nuestro turno para hablar.**
+Desde nuestra escuela, sabemos lo valioso que es colaborar juntos para que nuestras niñas y niños sigan aprendiendo desde casa y formando una gran comunidad. Hoy les compartimos una actividad especial de **Los Animales de la Granja** que hemos preparado para abordar un tema vital: **Saber escuchar a los demás y esperar nuestro turno para hablar.**
 
 En nuestra comunidad (y particularmente en nuestra aula donde convivimos niños de diferentes edades), el respeto por la palabra del otro es fundamental.
 
@@ -20,7 +20,7 @@ En nuestra comunidad (y particularmente en nuestra aula donde convivimos niños 
 
 3. **Platiquemos en familia:**
    Al terminar la actividad en el teléfono, aparten el celular y pregunten a sus niños:
-   - *"¿Viste lo que pasaba cuando los Backyardigans querían hablar sin su turno?"*
+   - *"¿Viste lo que pasaba cuando los Animales de la Granja querían hablar sin su turno?"*
    - *"¿Por qué debemos escuchar a nuestro compañero cuando habla?"*
    - *"¿Y cómo nos sentimos cuando los demás sí nos escuchan a nosotros?"*
 

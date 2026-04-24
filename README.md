@@ -1,4 +1,4 @@
-# Muestra para Estudiantes: Proyecto "El Turno de los Backyardigans"
+# Muestra para Estudiantes: Proyecto "El Turno de los Animales de la Granja"
 
 Este repositorio ha sido creado para alojar un proyecto diseñado bajo la estructura de la **Nueva Escuela Mexicana (NEM)**, específicamente enfocado en un contexto rural de aula unitaria (Fase 2 - Preescolar).
 
@@ -6,7 +6,7 @@ Este repositorio ha sido creado para alojar un proyecto diseñado bajo la estruc
 
 El objetivo principal es usar un elemento digital interactivo –ligero y accesible vía WhatsApp– para abordar el **Campo Formativo de Lenguajes**. Específicamente, buscamos promover el **PDA (Proceso de Desarrollo de Aprendizaje):** "*Escucha con atención a sus pares y espera su turno para hablar.*"
 
-A través de personajes conocidos por los niños (Los Backyardigans), se simula la mecánica de una "asamblea", estimulando la inhibición del impulso y la escucha comunitaria. Todo esto apoyado con instrucciones de acompañamiento en casa y una planeación formal.
+A través de personajes conocidos por los niños (Los Animales de la Granja), se simula la mecánica de una "asamblea", estimulando la inhibición del impulso y la escucha comunitaria. Todo esto apoyado con instrucciones de acompañamiento en casa y una planeación formal.
 
 ## Contenido del Repositorio
 
